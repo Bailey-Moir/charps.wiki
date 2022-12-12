@@ -1,7 +1,4 @@
-TODO
-
-
-***
+# Putting it all together
 The below is everything put together to make a VERY basic example game.
 
 **main.cpp**
