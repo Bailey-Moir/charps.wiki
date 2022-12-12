@@ -2,7 +2,9 @@ TODO
 
 
 ***
-The below everything put together to make a VERY basic example game.
+The below is everything put together to make a VERY basic example game.
+
+**main.cpp**
 ```c++
 #include <iostream>
 #include "window.h"
@@ -53,5 +55,36 @@ int main() {
 
 	glfwTerminate();
 	return 0;
+}
+```
+
+
+**mainVertex.glsl**
+```c++
+#version 330
+
+layout (location = 0) in vec2 position;
+layout (location = 1) in vec4 color;
+
+out vec4 passColor;
+
+void main()
+{
+    passColor = color;
+	gl_Position = vec4(position, 0.0, 1.0);
+	//colors are only applied to top left vertex;
+}
+```
+
+
+**mainFragment.glsl**
+```c++
+#version 330
+out vec4 outColor;
+in vec4 passColor; // the input variable from the vertex shader (same name and same type)  
+
+void main()
+{
+	outColor = passColor;
 }
 ```
